@@ -1,4 +1,5 @@
 {% extends "admin/change_form.html" %}
+{% load static %}
 
 {% block form_top %}
   {{ block.super }}
@@ -11,6 +12,19 @@
 
 {% block extrabody %}
   {{ block.super }}
+  <dialog class="rejection-dialog" aria-labelledby="rejection-dialog-title"
+          data-original-stage="{{ original.stage|default:'' }}">
+    <form method="dialog">
+      <h2 id="rejection-dialog-title">Reason for rejection</h2>
+      <label for="rejection-dialog-reason">Why was this application rejected?</label>
+      <textarea id="rejection-dialog-reason" rows="4" required autofocus></textarea>
+      <div class="rejection-dialog-actions">
+        <button type="button" class="button" data-cancel>Cancel</button>
+        <button type="submit" class="button">Save application</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="{% static 'application-rejection.js' %}" defer></script>
   {% if original %}
     {% include 'admin/document_preview.html' %}
   {% endif %}

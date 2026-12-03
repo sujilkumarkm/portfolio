@@ -256,6 +256,8 @@ class ApplicationForm(forms.ModelForm):
 
     def clean(self):
         cleaned = super().clean()
+        if cleaned.get("stage") == Application.Stage.REJECTED and not cleaned.get("rejection_reason"):
+            self.add_error("rejection_reason", "Enter a reason for rejection.")
         for field, _ in Document.Kind.choices:
             upload = cleaned.get(field)
             if not upload:
@@ -295,7 +297,9 @@ class ApplicationAdmin(admin.ModelAdmin):
     ordering = ("-updated_at",)
     readonly_fields = ("saved_documents",)
     fieldsets = (
-        ("Application", {"fields": ("role", "company", "salary_offered", "stage", "posting_url", "posting_details", "notes")}),
+        ("Application", {"fields": (
+            "role", "company", "salary_offered", "stage", "rejection_reason", "posting_url", "posting_details", "notes",
+        )}),
         ("Location and work arrangement", {
             "fields": ("job_location", "work_arrangement", "office_days_per_week"),
         }),
@@ -349,6 +353,15 @@ class ApplicationAdmin(admin.ModelAdmin):
 
     @admin.display(description="Stage", ordering="stage")
     def stage_badge(self, obj):
+        if obj.stage == Application.Stage.REJECTED:
+            tooltip_id = f"rejection-reason-{obj.pk}"
+            return format_html(
+                '<span class="rejection-tooltip">'
+                '<span class="application-stage" data-stage="{}" tabindex="0" aria-describedby="{}">{}</span>'
+                '<span class="rejection-tooltip-text" id="{}" role="tooltip" popover="manual">{}</span></span>',
+                obj.stage, tooltip_id, obj.get_stage_display(), tooltip_id,
+                obj.rejection_reason.strip() or "No reason provided.",
+            )
         return format_html(
             '<span class="application-stage" data-stage="{}">{}</span>',
             obj.stage, obj.get_stage_display(),

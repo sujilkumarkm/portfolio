@@ -66,6 +66,7 @@ class Application(models.Model):
         help_text="Enter 0 for fully remote, or leave blank if the number is unknown.",
     )
     stage = models.CharField(max_length=20, choices=Stage, default=Stage.APPLIED)
+    rejection_reason = models.TextField(blank=True)
     interview_at = models.DateTimeField(blank=True, null=True)
     interview_details = models.TextField(blank=True)
     prep_questions = models.TextField(blank=True)
