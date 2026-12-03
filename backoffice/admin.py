@@ -279,6 +279,7 @@ class ApplicationForm(forms.ModelForm):
 class ApplicationAdmin(admin.ModelAdmin):
     form = ApplicationForm
     change_form_template = "admin/application_form.html"
+    change_list_template = "admin/application_change_list.html"
     actions = ("edit_selected_application",)
 
     class Media:
