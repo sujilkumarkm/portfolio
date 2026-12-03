@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="{% static 'admin/css/dark_mode.css' %}">
 {% include "theme_head.html" with scope="admin" only %}
 {% endblock %}
-{% block extrastyle %}<link rel="stylesheet" href="{% static 'backoffice.css' %}">{% endblock %}
+{% block extrastyle %}<link rel="stylesheet" href="{% static 'backoffice.css' %}?v=2">{% endblock %}
 {% block branding %}
 <div id="site-name"><a href="{% url 'admin:index' %}">{{ site_header }}</a></div>
 {% include "theme_toggle.html" %}

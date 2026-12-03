@@ -22,3 +22,41 @@
   update();
   if (times.length) setInterval(update, 30000);
 })();
+
+(() => {
+  const carousel = document.querySelector(".interview-carousel");
+  if (!carousel) return;
+
+  const list = carousel.querySelector(".interview-cards");
+  const cards = [...list.querySelectorAll(".interview-card")];
+  const previous = carousel.querySelector("[data-interview-previous]");
+  const next = carousel.querySelector("[data-interview-next]");
+  const narrow = matchMedia("(max-width: 950px)");
+  const maxScroll = () => list.scrollWidth - list.clientWidth;
+
+  const updateArrows = () => {
+    previous.setAttribute("aria-disabled", list.scrollLeft <= 1);
+    next.setAttribute("aria-disabled", list.scrollLeft >= maxScroll() - 1);
+  };
+
+  const updateLayout = () => {
+    const scrollable = cards.length > (narrow.matches ? 1 : 3);
+    carousel.classList.toggle("is-scrollable", scrollable);
+    previous.hidden = next.hidden = !scrollable;
+    updateArrows();
+  };
+
+  const move = (button, direction) => {
+    if (button.getAttribute("aria-disabled") === "true") return;
+    const cardStep = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+    const firstVisible = Math.round(list.scrollLeft / cardStep);
+    list.scrollTo({left: (firstVisible + direction) * cardStep});
+  };
+
+  previous.addEventListener("click", () => move(previous, -1));
+  next.addEventListener("click", () => move(next, 1));
+  list.addEventListener("scroll", updateArrows, {passive: true});
+  narrow.addEventListener("change", updateLayout);
+  new ResizeObserver(updateArrows).observe(list);
+  updateLayout();
+})();

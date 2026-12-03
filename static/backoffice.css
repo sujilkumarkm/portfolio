@@ -380,6 +380,41 @@ a.dashboard-number-link:focus-visible { outline: 2px solid currentColor; outline
 .upcoming-heading h2 { margin: 0; font-size: 1.25rem; }
 .upcoming-heading > span { color: var(--body-quiet-color); font-size: .85rem; }
 .interview-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; padding: 0; margin: 0; gap: 1rem; }
+.interview-carousel.is-scrollable {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .5rem;
+}
+.interview-carousel.is-scrollable .interview-cards {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+}
+.interview-carousel.is-scrollable .interview-card {
+  flex: 0 0 calc((100% - 2rem) / 3);
+  box-sizing: border-box;
+  scroll-snap-align: start;
+}
+.interview-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--darkened-bg);
+  color: var(--link-fg);
+  font: 1.65rem/1 system-ui;
+  cursor: pointer;
+}
+.interview-arrow[hidden] { display: none; }
+.interview-arrow:not([aria-disabled="true"]):hover { background: var(--selected-bg); }
+.interview-arrow[aria-disabled="true"] { opacity: .45; cursor: default; }
+.interview-arrow:focus-visible { outline: 2px solid var(--link-fg); outline-offset: 2px; }
 .interview-card { list-style: none; padding: 0; border: 1px solid var(--hairline-color); border-radius: .85rem; background: linear-gradient(135deg, var(--interview-glow), var(--darkened-bg) 75%); overflow: hidden; animation: interview-enter .4s ease-out both; }
 .interview-card:nth-child(2) { animation-delay: .07s; } .interview-card:nth-child(3) { animation-delay: .14s; }
 .interview-card a { display: block; height: 100%; box-sizing: border-box; padding: 1.25rem; color: var(--body-fg); transition: background .2s; }
@@ -414,8 +449,15 @@ a.dashboard-number-link:focus-visible { outline: 2px solid currentColor; outline
 .interview-question-preview .document-preview-controls { justify-content: flex-end; }
 .interview-question-preview .document-preview-controls [role="status"] { margin-right: auto; }
 @keyframes interview-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-@media (max-width: 950px) { .interview-cards { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .interview-card { animation: none; } .interview-card a { transition: none; } }
+@media (max-width: 950px) {
+  .interview-cards { grid-template-columns: 1fr; }
+  .interview-carousel.is-scrollable .interview-card { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .interview-card { animation: none; }
+  .interview-card a { transition: none; }
+  .interview-carousel.is-scrollable .interview-cards { scroll-behavior: auto; }
+}
 
 .application-document-fields .fieldset-heading {
     display: flex;

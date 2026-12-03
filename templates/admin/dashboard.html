@@ -8,8 +8,12 @@
 </div>
 {% if can_view_interviews %}
 <section class="upcoming-interviews" aria-labelledby="upcoming-title">
-  <div class="upcoming-heading"><h2 id="upcoming-title">Next interviews</h2><span>Your next three scheduled conversations · Europe/Dublin</span></div>
-  <ol class="interview-cards">
+  <div class="upcoming-heading"><h2 id="upcoming-title">Next interviews</h2><span>Scheduled conversations · Europe/Dublin</span></div>
+  <div class="interview-carousel">
+  <button type="button" class="interview-arrow" data-interview-previous aria-label="Previous interview" aria-controls="interview-cards" hidden>
+    <span aria-hidden="true">‹</span>
+  </button>
+  <ol class="interview-cards" id="interview-cards">
     {% for interview in upcoming_interviews %}
     <li class="interview-card">
       <a href="{% url 'admin:application_detail' interview.pk %}">
@@ -23,6 +27,10 @@
     </li>
     {% empty %}<li class="interview-empty">No upcoming interviews scheduled. Add a date and time to an application to see it here.</li>{% endfor %}
   </ol>
+  <button type="button" class="interview-arrow" data-interview-next aria-label="Next interview" aria-controls="interview-cards" hidden>
+    <span aria-hidden="true">›</span>
+  </button>
+  </div>
 </section>
 {% endif %}
 {% if can_manage_interview_questions %}
@@ -79,7 +87,7 @@
 {% endblock %}
 {% block extrabody %}
 {{ block.super }}
-<script src="{% static 'upcoming-interviews.js' %}" defer></script>
+<script src="{% static 'upcoming-interviews.js' %}?v=2" defer></script>
 {% include "admin/interview_question_preview.html" %}
 <script src="{% static 'interview-question-preview.js' %}" defer></script>
 <script>

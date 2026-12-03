@@ -355,7 +355,7 @@ class UpcomingInterviewTests(TestCase):
         self.owner = get_user_model().objects.create_superuser("interview-owner", "owner@example.com", "password")
         self.client.force_login(self.owner)
 
-    def test_next_three_future_open_interviews_in_order(self):
+    def test_all_future_open_interviews_in_order(self):
         now = timezone.now()
         apps = []
         for days in [5, 1, 3, 7]:
@@ -366,10 +366,13 @@ class UpcomingInterviewTests(TestCase):
         Application.objects.create(role="Closed", company="Closed", stage=Application.Stage.REJECTED,
             interview_at=now+timedelta(hours=1))
         response = self.client.get(reverse("admin:index"))
-        self.assertEqual([app.role for app in response.context["upcoming_interviews"]], ["Engineer 1", "Engineer 3", "Engineer 5"])
+        self.assertEqual(
+            [app.role for app in response.context["upcoming_interviews"]],
+            ["Engineer 1", "Engineer 3", "Engineer 5", "Engineer 7"],
+        )
         self.assertContains(response, "Second round")
         self.assertContains(response, "Hybrid")
-        for app in apps[:3]:
+        for app in apps:
             self.assertContains(response, reverse("admin:application_detail", args=[app.pk]))
         self.assertContains(response, 'class="interview-relative"')
         self.assertContains(response, "Europe/Dublin")

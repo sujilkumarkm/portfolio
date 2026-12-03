@@ -123,7 +123,7 @@ class PortfolioAdmin(admin.AdminSite):
         )
         can_add_questions = request.user.has_perm("backoffice.add_interviewquestion")
         upcoming = applications.filter(interview_at__gte=timezone.now()).exclude(
-            stage__in=Application.CLOSED).order_by("interview_at", "pk")[:3] if can_view_interviews else []
+            stage__in=Application.CLOSED).order_by("interview_at", "pk") if can_view_interviews else []
         return super().index(request, {
             "learning": learning_progress(request.user),
             "can_view_interviews": can_view_interviews,
