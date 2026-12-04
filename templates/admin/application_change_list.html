@@ -1,11 +1,31 @@
 {% extends "admin/change_list.html" %}
-{% load static %}
+{% load static admin_list %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'application-list.css' %}?v=3">
+{% endblock %}
 
 {% block content_title %}
   <h1>{{ title }} ({{ cl.result_count }})</h1>
 {% endblock %}
 
+{% block result_list %}
+  <div class="application-list-toolbar">
+    {% if action_form and actions_on_top and cl.show_admin_actions %}{% admin_actions %}{% endif %}
+    {% if cl.has_active_filters %}
+      <a class="button application-clear-filters" href="{{ cl.clear_all_filters_qs }}">Clear filters</a>
+    {% else %}
+      <button class="button application-clear-filters" type="button" disabled>Clear filters</button>
+    {% endif %}
+  </div>
+  {% result_list cl %}
+  {% if action_form and actions_on_bottom and cl.show_admin_actions %}{% admin_actions %}{% endif %}
+{% endblock %}
+
 {% block extrabody %}
   {{ block.super }}
+  {{ cl.column_filters|json_script:"application-column-filters" }}
+  <script src="{% static 'application-list.js' %}?v=3" defer></script>
   <script src="{% static 'rejection-tooltip.js' %}?v=2" defer></script>
 {% endblock %}

@@ -1,0 +1,150 @@
+#result_list th.sortable:not(.sorted) .text a::after {
+    content: " ↕" / "";
+    color: var(--body-quiet-color);
+}
+
+#result_list thead th .application-column-heading {
+    display: flex;
+    align-items: center;
+    padding-inline-end: 4px;
+}
+
+#result_list thead th .application-column-heading > a {
+    flex: 1;
+    padding-inline-end: 3px;
+}
+
+#result_list thead th .application-column-heading .sortoptions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 0 2px;
+}
+
+.application-column-filter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 4px;
+    min-width: 24px;
+    min-height: 24px;
+    padding: 3px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--body-quiet-color);
+    font: inherit;
+    cursor: pointer;
+}
+
+.application-column-filter svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+}
+
+.application-column-filter:hover,
+.application-column-filter:focus-visible,
+.application-column-filter.active {
+    border-color: var(--border-color);
+    background: var(--selected-bg);
+    color: var(--link-fg);
+}
+
+.application-column-filter.active svg {
+    fill: currentColor;
+}
+
+.application-column-menu {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    box-sizing: border-box;
+    width: min(18rem, calc(100vw - 16px));
+    max-height: calc(100vh - 16px);
+    overflow: auto;
+    padding: .8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--body-bg);
+    color: var(--body-fg);
+    box-shadow: 0 4px 16px #0005;
+}
+
+.application-column-menu > input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin: .5rem 0;
+}
+
+.application-column-options {
+    max-height: 12rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.application-column-options label:not([hidden]) {
+    display: flex;
+    align-items: flex-start;
+    gap: .4rem;
+    margin: .3rem 0;
+    overflow-wrap: anywhere;
+}
+
+.application-column-options input {
+    margin: .1rem 0 0;
+}
+
+.application-column-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: .5rem;
+    margin-top: .6rem;
+}
+
+.application-column-actions button {
+    cursor: pointer;
+}
+
+.application-empty-filters {
+    margin-bottom: .5rem;
+}
+
+.application-list-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+}
+
+#changelist .application-list-toolbar .actions {
+    flex: 1 1 auto;
+}
+
+#changelist .application-clear-filters {
+    margin: 4px 8px 4px auto;
+    padding: 4px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--body-bg);
+    color: var(--body-fg);
+    font: inherit;
+    line-height: 1.3;
+}
+
+#changelist a.application-clear-filters:hover,
+#changelist a.application-clear-filters:focus-visible {
+    border-color: var(--link-fg);
+    color: var(--link-fg);
+}
+
+#changelist .application-clear-filters:disabled {
+    opacity: .55;
+    cursor: default;
+}
