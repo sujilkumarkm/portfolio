@@ -18,7 +18,7 @@ from django.core.exceptions import PermissionDenied
 import mammoth
 
 from .job_import import ImportError as JobImportError, import_posting
-from .application_list import ApplicationChangeList, filter_application_columns
+from .application_list import ApplicationChangeList
 from .models import Application, Document, InterviewQuestion, Visitor
 from .notifications import queue_notifications
 from .learnings import learnings, learning_progress
@@ -331,10 +331,6 @@ class ApplicationAdmin(admin.ModelAdmin):
 
     def get_changelist(self, request, **kwargs):
         return ApplicationChangeList
-
-    def get_search_results(self, request, queryset, search_term):
-        queryset, may_have_duplicates = super().get_search_results(request, queryset, search_term)
-        return filter_application_columns(request, queryset), may_have_duplicates
 
     def progress_context(self, obj):
         stages = [(value, label) for value, label in Application.Stage.choices

@@ -39,7 +39,10 @@
                 checkbox.type = "checkbox";
                 checkbox.value = option.value;
                 checkbox.checked = selected.includes(option.value);
-                label.append(checkbox, String(option.label));
+                label.dataset.valueLabel = String(option.label);
+                const displayLabel = option.count === undefined
+                    ? option.label : `${option.label} (${option.count})`;
+                label.append(checkbox, String(displayLabel));
                 options.append(label);
             }
             const empty = document.createElement("div");
@@ -50,7 +53,7 @@
             input.addEventListener("input", () => {
                 const term = input.value.trim().toLocaleLowerCase();
                 for (const label of labels) {
-                    label.hidden = !label.textContent.toLocaleLowerCase().includes(term);
+                    label.hidden = !label.dataset.valueLabel.toLocaleLowerCase().includes(term);
                 }
                 empty.hidden = labels.some(label => !label.hidden);
             });
